@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Encoding=UTF-8
-Name=ss Screenshot
+Name=Screenshot
 Comment=Description
-Exec=/home/ragan/.local/bin/screenshot -sa
+Exec=/home/ragan/.ragan/bin/screenshot -sa
 Terminal=false
 Categories=Ragan,Settings

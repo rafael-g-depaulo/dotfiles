@@ -5,6 +5,6 @@ HISTSIZE=999999999
 fc -R ~/.zsh_history
 
 # $HISTORY_CMD
-fc -ril -200 | fzf | cut -d ' ' -f 8- | xclip -selection clipboard
+fc -ril -200 | fzf | cut -d ' ' -f 7- | xclip -selection clipboard
 
 echo "copied command \"$(paste)\" to clipboard"

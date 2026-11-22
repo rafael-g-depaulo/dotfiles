@@ -256,3 +256,7 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 ## aws autocomplete
 # export PATH="/usr/bin"
 
+source '/home/linuxbrew/.linuxbrew/opt/autoenv/activate.sh'
+
+# add Pulumi to the PATH
+export PATH=$PATH:/home/ragan/.pulumi/bin

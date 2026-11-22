@@ -1,17 +1,37 @@
 #!/bin/bash
 
 # if supplied a preliminar query, add it to fzf
+PROJECT_NAME_PRELIM=""
 Q_PARAM=""
 if [[ -n "$*" ]]; then
-  export Q_PARAM="-q $*"
+  export PROJECT_NAME_PRELIM="$*"
+  export Q_PARAM="-q $PROJECT_NAME_PRELIM"
 fi
 
-# Get project name
-PROJECT_NAME=$(
+# List of project names
+PROJECT_NAMES=$(
   tmuxinator list |
     tail +2 |
-    perl -pe 's/([\w\-]+)\s+/$1\n/g' |
-    fzf --preview "batcat --color=always $HOME/.config/tmuxinator/{}.yml" --cycle $Q_PARAM
+    perl -pe 's/([\w\-]+)\s+/$1\n/g'
 )
+
+# check for perfect match with Q_PARAM
+perfect_match() {
+  for name in $PROJECT_NAMES; do
+    if [[ "$name" = "$PROJECT_NAME_PRELIM" ]]; then
+      echo "$name"
+      return 0 # found perfect match
+    fi
+  done
+  return 1 # didn't find perfect match
+}
+
+choose_project() {
+  echo "$PROJECT_NAMES" | fzf --preview "batcat --color=always $HOME/.config/tmuxinator/{}.yml" --cycle "$Q_PARAM"
+}
+
+PROJECT_NAME=$(perfect_match)
+
+echo "TESTTTTT |$PROJECT_NAME|"
 
 tmuxinator start "$PROJECT_NAME"
