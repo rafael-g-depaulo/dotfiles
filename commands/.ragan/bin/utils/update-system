@@ -1,0 +1,7 @@
+#!/bin/bash
+
+set -e
+
+nala update || apt update || apt-get update
+nala upgrade -y || apt upgrade -y || apt-get upgrade -y
+snap refresh

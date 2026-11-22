@@ -1,2 +1,25 @@
 #!/bin/bash
 
+set -e
+
+commands_path=$(
+  cd "$(dirname "${BASH_SOURCE[0]}")"
+  pwd -P
+)
+
+IS_UPDATE_SCRIPT_UPDATED="$(
+  cmp --silent -- "$commands_path/utils/update-system" /usr/local/sbin/update-system
+  echo $?
+)"
+if [[ $IS_UPDATE_SCRIPT_UPDATED -ne 0 ]]; then
+  echo "Update script isn't updated. Updating it now before running system update. Please enter password:"
+  sudo cp "$commands_path/utils/update-system" /usr/local/sbin/update-system
+fi
+
+## Sudo updates first
+sudo /usr/local/sbin/update-system
+
+## Non-sudo updates now
+brew update
+
+echo "Update complete!"
