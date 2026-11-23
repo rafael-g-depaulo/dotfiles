@@ -260,3 +260,6 @@ source '/home/linuxbrew/.linuxbrew/opt/autoenv/activate.sh'
 
 # add Pulumi to the PATH
 export PATH=$PATH:/home/ragan/.pulumi/bin
+
+# source fzf
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
