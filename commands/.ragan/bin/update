@@ -21,5 +21,6 @@ sudo /usr/local/sbin/update-system
 
 ## Non-sudo updates now
 brew update
+brew upgrade
 
 echo "Update complete!"
